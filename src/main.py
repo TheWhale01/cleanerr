@@ -67,8 +67,8 @@ def main():
                 remove_path(file)
                 continue
             nb_hardlinks: int = get_hardlinks_nb(file)
-            torrent: Torrent = client.get_torrent(torrent_id, ["addedDate"])
-            if (nb_hardlinks == 1 and (now - torrent.added_date > timedelta(days=8))):
+            torrent: Torrent = client.get_torrent(torrent_id, ["addedDate", "status"])
+            if (nb_hardlinks == 1 and (now - torrent.added_date > timedelta(days=8)) and torrent.status == 'seeding'):
                 print(f"Removing torrent: {file}")
                 client.remove_torrent(torrent_id, delete_data=True)
 
