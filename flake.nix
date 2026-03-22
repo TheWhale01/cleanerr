@@ -121,6 +121,10 @@
                 PrivateTmp = true;
               };
             };
+            systemd.services."cleanerr" = {
+              after = [ "podman-transmission.service" ];
+              requires = [ "podman-transmission.service" ];
+            };
           };
         };
     };
