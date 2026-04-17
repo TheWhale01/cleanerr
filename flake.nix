@@ -82,7 +82,7 @@
             environmentFile = lib.mkOption {
               type = lib.types.path;
               default = null;
-              description = "Environment file to secrets secrets like transmission username and password.";
+              description = "Environment file to declare secrets like transmission username and password.";
             };
             user = lib.mkOption {
               type = lib.types.str;
