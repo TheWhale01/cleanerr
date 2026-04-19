@@ -7,15 +7,15 @@ from urllib.parse import ParseResult, urlparse
 from datetime import datetime, timedelta, timezone
 
 DOWNLOAD_DIR: str = os.getenv('DOWNLOAD_DIR', '~/Downloads')
-IGNORED_DIRECTORIES: str = os.getenv('IGNORED_DIRECTORIES', '')
 TRANSMISSION_USERNAME: str = os.getenv('USER', 'transmission')
 TRANSMISSION_PASSWORD: str = os.getenv('PASS', 'transmission')
+IGNORED_DIRECTORIES: list[str] = os.getenv('IGNORED_DIRECTORIES', '').split(';')
 TRANSMISSION_URL: ParseResult = urlparse(os.getenv('TRANSMISSION_URL', 'http://127.0.0.1:9091'))
 
 def get_directories() -> list[str]:
     dirs: list[str] = []
     for dir in os.listdir(DOWNLOAD_DIR):
-        if not dir in IGNORED_DIRECTORIES:
+        if dir not in IGNORED_DIRECTORIES:
             dirs.append(os.path.join(DOWNLOAD_DIR, dir))
     return dirs
 

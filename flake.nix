@@ -79,6 +79,11 @@
               default = "http://127.0.0.1:9091";
               description = "URL of the transmission instance.";
             };
+            ignoredDirectories = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [];
+              description = "List of directory names to ignore.";
+            };
             environmentFile = lib.mkOption {
               type = lib.types.path;
               default = null;
@@ -115,6 +120,7 @@
                 Environment = [
                   "DOWNLOAD_DIR=${cfg.downloadDir}"
                   "TRANSMISSION_URL=${cfg.transmissionUrl}"
+		  "IGNORED_DIRECTORIES=${builtins.concatStringsSep ";" cfg.ignoredDirectories}"
                 ];
                 ProtectSystem = "full";
                 ProtectHome = "read-only";
