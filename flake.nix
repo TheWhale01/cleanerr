@@ -37,7 +37,7 @@
           dependencies = pythondeps;
           doCheck = false;
         };
-        devShells.${system}.default = pkgs.mkShell {
+        devShells.${pkgs.stdenv.hostPlatform.system}.default = pkgs.mkShell {
           packages = with pkgs; [
             basedpyright
             ruff
@@ -59,7 +59,7 @@
         }:
         let
           cfg = config.services.cleanerr;
-          pkg = self.packages.${pkgs.system}.default;
+          pkg = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
         in
         {
           options.services.cleanerr = {
