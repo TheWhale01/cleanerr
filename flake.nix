@@ -111,6 +111,8 @@
               description = "Torrent directory cleaner";
               wantedBy = [ "multi-user.target" ];
               startAt = cfg.schedule;
+              startLimitBurst = 3;
+              startLimitIntervalSec = 60;
               script = "${pkg}/bin/cleanerr";
               serviceConfig = {
                 Type = "oneshot";
@@ -120,16 +122,14 @@
                 Environment = [
                   "DOWNLOAD_DIR=${cfg.downloadDir}"
                   "TRANSMISSION_URL=${cfg.transmissionUrl}"
-		  "IGNORED_DIRECTORIES=${builtins.concatStringsSep ";" cfg.ignoredDirectories}"
+                  "IGNORED_DIRECTORIES=${builtins.concatStringsSep ";" cfg.ignoredDirectories}"
                 ];
+                Restart = "on-failure";
+                RestartSec = "10s";
                 ProtectSystem = "full";
                 ProtectHome = "read-only";
                 PrivateTmp = true;
               };
-            };
-            systemd.services."cleanerr" = {
-              after = [ "podman-transmission.service" ];
-              requires = [ "podman-transmission.service" ];
             };
           };
         };
